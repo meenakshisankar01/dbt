@@ -8,3 +8,12 @@ macros:
       - name: decimals
         type: integer
         description: Number of decimal places, defaults to 2.
+  - name: run_query
+    description: A macro to run select query against a specific table in a specific schema
+    arguments:
+      - name: schema
+        type: string
+        description: The name of the schema in which the table to be queried is available
+      - name: table_name
+        type: string
+        description: The name of the table to be queried

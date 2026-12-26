@@ -1,0 +1,15 @@
+name: 'sub_project'
+version: '1.0.0'
+config-version: 2
+
+profile: 'sub_project'
+
+model-paths: ["models"]
+test-paths: ["tests"]
+
+models:
+  sub_project:
+    staging:
+      +materialized: view
+    marts:
+      +materialized: table

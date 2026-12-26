@@ -1,0 +1,25 @@
+version: 2
+
+models:
+  - name: stg_stripe__payments
+    description: Staged payment data from Stripe, with amounts converted from cents to dollars.
+    columns:
+      - name: payment_id
+        description: Primary key for payments.
+        tests:
+          - unique
+          - not_null
+      - name: order_id
+        description: Foreign key to stg_jaffle_shop__orders.
+      - name: payment_method
+        description: Method of payment used.
+        tests:
+          - accepted_values:
+              arguments:
+                values:
+                  - credit_card
+                  - coupon
+                  - bank_transfer
+                  - gift_card
+      - name: status
+        description: Status of the payment transaction (success or fail).
